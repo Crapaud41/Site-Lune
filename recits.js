@@ -13,12 +13,13 @@
       line=line.trim();if(line.startsWith('#'))continue;
       const field=line.match(/^([^:]+)\s*:\s*(.*)$/);
       const name=field?key(field[1].trim()):'',value=field?.[2].trim()||'';
-      if(['photo','titre','nom scientifique','famille','ordre','milieu','texte','source'].includes(name)){
+      if(['photo','titre','nom scientifique','famille','ordre','milieu','rubrique','type','époque','lieu','texte','source'].includes(name)){
         inBody=name==='texte';
         if(name==='photo')data.photos.push(photoKey(value));
         else if(name==='titre')data.title=value;
         else if(name==='nom scientifique')data.scientific=value;
-        else if(['famille','ordre','milieu'].includes(name))data.facts.push([name,value]);
+        else if(name==='rubrique')data.eyebrow=value;
+        else if(['famille','ordre','milieu','type','époque','lieu'].includes(name))data.facts.push([name,value]);
         else if(name==='texte'&&value)body.push(value);
         else if(name==='source'){
           const [label,...parts]=value.split('|');
@@ -33,7 +34,7 @@
     if(loading)return loading;
     loading=(async()=>{
       // Les fiches publiées restent disponibles si l'API de liste est momentanément indisponible.
-      const files=new Set(['lucane-cerf-volant.txt','passiflore-bleue.txt']);
+      const files=new Set(['lucane-cerf-volant.txt','passiflore-bleue.txt','porte-bonne-nouvelle.txt']);
       try{
         const response=await fetch('https://api.github.com/repos/Crapaud41/Site-Lune/contents/recits',{cache:'no-cache'});
         if(response.ok){const entries=await response.json();if(Array.isArray(entries))for(const file of entries)if(file.type==='file'&&/\.txt$/i.test(file.name))files.add(file.name);}
@@ -59,6 +60,7 @@
   function show(item){close(false);currentPath=photoKey(item.path);update();load();}
   function open(){
     if(!current)return;
+    panel.querySelector('.recit-eyebrow').textContent=current.eyebrow||'LE VIVANT, DE PLUS PRÈS';
     document.getElementById('recitTitle').textContent=current.title;
     const scientific=document.getElementById('recitScientific');scientific.textContent=current.scientific||'';scientific.hidden=!current.scientific;
     const facts=document.getElementById('recitFacts');facts.replaceChildren();
