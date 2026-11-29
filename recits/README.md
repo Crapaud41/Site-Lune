@@ -34,3 +34,16 @@ Garder une fiche courte (environ 60 à 100 mots) pour une lecture confortable su
 Pour relier la même fiche à plusieurs clichés, ajouter plusieurs lignes `Photo :` au début. Les noms des photos et les accents doivent correspondre aux fichiers existants. Laisser les champs avant `Texte :` et les sources après les paragraphes. Une ligne commençant par `#` est un commentaire.
 
 `photos/descriptions.txt` continue à gérer les titres sous les photos. Les fichiers de ce dossier servent uniquement aux fiches de découverte.
+
+## Pour un lieu ou un monument
+
+Dupliquer `porte-bonne-nouvelle.txt`. Les champs **Rubrique**, **Type**, **Époque** et **Lieu** permettent de présenter un monument à la place des informations sur une espèce. Exemple :
+
+```text
+Rubrique : UN LIEU, UNE HISTOIRE
+Type : Porte fortifiée
+Époque : Moyen Âge
+Lieu : Mennetou-sur-Cher, Loir-et-Cher
+```
+
+Le lien avec la photo et les lignes Texte et Source fonctionnent de la même manière.
