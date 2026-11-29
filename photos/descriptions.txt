@@ -13,7 +13,7 @@ pleine-lune/05 Février 2023.jpg | 100% 🌕
 autre-phase/12 Juillet 2026.jpg | Lune à 6% 🌙
 
 # ---------- lune/étoiles ----------
-étoiles/08 Juillet 2026.jpg | La Voie lactée
+etoiles/08 Juillet 2026.png | La Voie lactée
 
 # ---------- nature/soleil ----------
 soleil/25 Juillet 2026 (.jpg | 
