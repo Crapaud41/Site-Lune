@@ -6,6 +6,8 @@
 
 # ---------- lune/pleine-lune ----------
 pleine-lune/04 Juin 2023.jpg | 100% 🌕
+pleine-lune/07 Mars 2023.jpg | 100% 🌕
+pleine-lune/05 Février 2023.jpg | 100% 🌕
 
 # ---------- lune/autre-phase ----------
 autre-phase/12 Juillet 2026.jpg | Lune à 6% 🌙
