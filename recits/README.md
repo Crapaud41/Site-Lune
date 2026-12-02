@@ -33,7 +33,7 @@ Garder une fiche courte (environ 60 à 100 mots) pour une lecture confortable su
 
 Pour relier la même fiche à plusieurs clichés, ajouter plusieurs lignes `Photo :` au début. Les noms des photos et les accents doivent correspondre aux fichiers existants. Laisser les champs avant `Texte :` et les sources après les paragraphes. Une ligne commençant par `#` est un commentaire.
 
-`photos/descriptions.txt` continue à gérer les titres sous les photos. Les fichiers de ce dossier servent uniquement aux fiches de découverte.
+`photos/lune/descriptions.txt` et `photos/nature/descriptions.txt` gèrent les titres sous les photos. Les fichiers de ce dossier servent uniquement aux fiches de découverte.
 
 ## Pour un lieu ou un monument
 
