@@ -1,0 +1,17 @@
+# Titres de l'album La Lune uniquement.
+# Descriptions des photos : une ligne par photo, au format :
+#     dossier/nom-du-fichier.jpg | Ta description
+# Le nom doit être écrit exactement comme dans GitHub (copie-colle-le).
+# Une ligne sans description après le | est ignorée. Les lignes qui commencent par # sont des commentaires.
+# Pour ajouter une photo plus tard, ajoute simplement une nouvelle ligne.
+
+# ---------- lune/pleine-lune ----------
+pleine-lune/04 Juin 2023.jpg | 100% 🌕
+pleine-lune/07 Mars 2023.jpg | 100% 🌕
+pleine-lune/05 Février 2023.jpg | 100% 🌕
+
+# ---------- lune/autre-phase ----------
+autre-phase/12 Juillet 2026.jpg | Lune à 6% 🌙
+
+# ---------- lune/étoiles ----------
+etoiles/08 Juillet 2026.png | La Voie lactée ⭐
