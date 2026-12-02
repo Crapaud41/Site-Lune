@@ -14,6 +14,7 @@ pleine-lune/07 Septembre 2025.jpg | 100% 🌕
 pleine-lune/08 Décembre 2022.jpg | 100% 🌕
 pleine-lune/10 Juillet 2025.jpg | 100% 🌕
 pleine-lune/11 Juin 2025.jpg | 100% 🌕
+pleine-lune/12 Août 2022.png | 100% 🌕
 
 # ---------- lune/autre-phase ----------
 autre-phase/12 Juillet 2026.jpg | Lune à 6% 🌙
