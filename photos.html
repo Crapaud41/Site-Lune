@@ -508,8 +508,9 @@ async function openGallery(category){
   document.getElementById('albumView').classList.add('hidden');
   document.getElementById('galleryView').classList.add('visible');
   document.getElementById('galleryGrid').innerHTML = `<div class="gallery-loading">Chargement des photos…</div>`;
-  currentItems = await fetchCategoryPhotos(category);
-  await loadDescriptions();
+  const [items] = await Promise.all([fetchCategoryPhotos(category),loadDescriptions(category)]);
+  if (currentCategory !== category) return;
+  currentItems = items;
   renderGrid();
 }
 
@@ -556,15 +557,19 @@ async function changeGalleryPage(direction){
 document.getElementById('previousPage').addEventListener('click',()=>changeGalleryPage(-1));
 document.getElementById('nextPage').addEventListener('click',()=>changeGalleryPage(1));
 
-/* ---------- Descriptions (photos/descriptions.txt) ---------- */
-// Une ligne par photo :  dossier/nom-du-fichier.jpg | Ta description
-let descMap = null;
-async function loadDescriptions(){
-  if (descMap) return descMap;
-  descMap = {};
-  try {
-    const res = await fetch('photos/descriptions.txt', {cache:'no-cache'});
-    if (res.ok){
+/* ---------- Titres propres à chaque album ---------- */
+// Une ligne par photo : dossier/nom-du-fichier.jpg | Ta description
+const descriptionMaps = new Map();
+const descriptionLoads = new Map();
+async function loadDescriptions(category){
+  if (!Object.prototype.hasOwnProperty.call(CATEGORY_META,category)) return {};
+  if (descriptionMaps.has(category)) return descriptionMaps.get(category);
+  if (descriptionLoads.has(category)) return descriptionLoads.get(category);
+  const pending = (async()=>{
+    const descriptions = Object.create(null);
+    try {
+      const res = await fetch(`photos/${category}/descriptions.txt`, {cache:'no-cache'});
+      if (!res.ok) return descriptions;
       (await res.text()).split(/\r?\n/).forEach(line => {
         line = line.trim();
         if (!line || line.startsWith('#')) return;
@@ -572,15 +577,19 @@ async function loadDescriptions(){
         if (i < 1) return;
         const key = line.slice(0, i).trim().normalize('NFC').toLowerCase();
         const val = line.slice(i + 1).trim();
-        if (val) descMap[key] = val;
+        if (val) descriptions[key] = val;
       });
-    }
-  } catch(e){}
-  return descMap;
+      descriptionMaps.set(category,descriptions);
+    } catch(e){}
+    return descriptions;
+  })();
+  descriptionLoads.set(category,pending);
+  try { return await pending; }
+  finally { descriptionLoads.delete(category); }
 }
 function descriptionFor(item){
   const slug = CATEGORY_META[currentCategory].folderSlugs[item.sub];
-  return (descMap || {})[`${slug}/${item.name}`.normalize('NFC').toLowerCase()] || '';
+  return (descriptionMaps.get(currentCategory) || {})[`${slug}/${item.name}`.normalize('NFC').toLowerCase()] || '';
 }
 
 /* ---------- Lightbox ---------- */
