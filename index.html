@@ -142,9 +142,12 @@
   .instagram-moon:nth-child(3){margin-bottom:34px;}
   .instagram-moon img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.88);transition:filter .25s;}
   .instagram-moon:hover img{filter:brightness(1.12);}
-  .instagram-moon:first-child img{transform:scale(1.5);object-position:50% 54%;}
+  .instagram-moon:first-child img{transform:scale(1.7);object-position:50% 58%;filter:url(#crescent-sky);}
+  .instagram-card h2{transform:translateY(-32px);}
+  @media(max-width:1200px){.instagram-card h2{transform:translateY(-16px);}}
   .instagram-moon:nth-child(2) img{object-position:50% 40%;}
   .instagram-moon:nth-child(3) img{object-position:50% 19%;}
+  .instagram-moon:last-child img{object-position:50% 34%;transform:translateX(-10%) scale(1.05);}
   .instagram-caption{color:var(--ink-dim);font-size:1rem;font-weight:300;line-height:1.6;max-width:370px;margin:0 auto 1rem;}
   .instagram-link{display:inline-flex;justify-content:center;align-items:center;gap:.65rem;min-height:44px;padding:.7rem 1rem;border:1px solid rgba(232,193,122,.45);border-radius:4px;color:var(--gold-soft);font-size:.875rem;line-height:1.5;text-decoration:none;transition:background .25s,border-color .25s;}
   .instagram-link svg{width:20px;height:20px;flex-shrink:0;}
@@ -192,12 +195,13 @@
 
     <section class="instagram-card" aria-labelledby="instagram-title">
       <h2 id="instagram-title">Mes nuits sur Instagram</h2>
+      <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><filter id="crescent-sky" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="5 0 0 0 -0.65 0 5 0 0 -0.7 0 0 5 0 -1.4 0 0 0 1 0"/></filter></defs></svg>
       <div class="instagram-moons" aria-hidden="true">
-        <span class="instagram-moon"><img src="photos/lune/autre-phase/12%20Juillet%202026.jpg" alt="" width="160" height="160" decoding="async"></span>
+        <span class="instagram-moon"><img src="assets/instagram/croissant-2-pourcent.jpg" alt="" width="160" height="160" decoding="async"></span>
         <span class="instagram-moon"><img src="photos/lune/pleine-lune/05%20F%C3%A9vrier%202023.jpg" alt="" width="160" height="160" decoding="async"></span>
         <span class="instagram-moon"><img src="photos/lune/pleine-lune/07%20Mars%202023.jpg" alt="" width="160" height="160" decoding="async"></span>
         <span class="instagram-moon"><img src="photos/lune/pleine-lune/29%20Septembre%202023.jpg" alt="" width="160" height="160" decoding="async"></span>
-        <span class="instagram-moon"><img src="photos/lune/pleine-lune/04%20Juin%202023.jpg" alt="" width="160" height="160" decoding="async"></span>
+        <span class="instagram-moon"><img src="photos/lune/pleine-lune/18%20Septembre%202024.jpg" alt="" width="160" height="160" decoding="async"></span>
       </div>
       <p class="instagram-caption">Un même ciel, une Lune différente à chaque rencontre.</p>
       <a class="instagram-link" href="https://www.instagram.com/guigui_la_nocturne/" target="_blank" rel="noopener noreferrer" aria-label="Retrouve-moi sur Instagram : guigui_la_nocturne (nouvel onglet)">
