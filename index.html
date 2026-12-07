@@ -131,8 +131,8 @@
 
   /* Instagram : photos personnelles, sans intégration externe. */
   .hero{height:auto;min-height:100vh;min-height:100svh;padding-top:100px;}
-  .hero-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(280px,0.95fr);align-items:end;gap:3vw;padding-bottom:3.2vw;}
-  .moon-card{position:relative;right:auto;bottom:auto;width:100%;}
+  .hero-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(280px,1fr);align-items:end;gap:3vw;padding-bottom:3.2vw;}
+  .moon-card{position:relative;right:auto;bottom:auto;width:min(380px,100%);aspect-ratio:1;justify-self:end;display:flex;flex-direction:column;justify-content:space-between;}
   .hero-bottom{z-index:auto;}
   .instagram-card{min-width:0;text-align:center;padding:0 0 .25rem;}
   .instagram-card h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.7rem,2.2vw,2.5rem);font-weight:500;font-style:italic;color:var(--gold-soft);}
@@ -159,7 +159,7 @@
     .hero-content{max-width:560px;}
     .hero-sub{margin:0 auto;}
     .instagram-card{width:min(480px,100%);}
-    .moon-card{width:min(480px,100%);text-align:left;}
+    .moon-card{width:min(380px,100%);justify-self:center;text-align:left;}
     .instagram-card h2{font-size:2rem;}
   }
   @media(max-width:480px){
