@@ -5,50 +5,54 @@
 # Une ligne sans description après le | est ignorée. Les lignes qui commencent par # sont des commentaires.
 # Pour ajouter une photo plus tard, ajoute simplement une nouvelle ligne.
 
-# ---------- lune/pleine-lune ----------
-pleine-lune/04 Juin 2023.jpg | 100% 🌕
-pleine-lune/07 Mars 2023.jpg | 100% 🌕
-pleine-lune/05 Février 2023.jpg | 100% 🌕
-pleine-lune/03 Mars 2026.jpg | 100% 🌕
-pleine-lune/07 Septembre 2025.jpg | 100% 🌕
-pleine-lune/08 Décembre 2022.jpg | 100% 🌕
-pleine-lune/10 Juillet 2025.jpg | 100% 🌕
-pleine-lune/11 Juin 2025.jpg | 100% 🌕
-pleine-lune/12 Août 2022.jpg | 100% 🌕
-pleine-lune/12 Mai 2025.jpg | 100% 🌕
-pleine-lune/13 Avril 2025.jpg | 100% 🌕
-pleine-lune/13 Janvier 2025.jpg | 100% 🌕
-pleine-lune/15 Novembre 2024.jpg | 100% 🌕
-pleine-lune/18 Septembre 2024.jpg | 100% 🌕
-pleine-lune/19 Août 2024.jpg | 100% 🌕
-pleine-lune/19 Août 2024(1).jpg | 100% 🌕
-pleine-lune/19 Novembre 2021.jpg | 100% 🌕
-pleine-lune/23 Mai 2024.jpg | 100% 🌕
-pleine-lune/29 Juillet 2026.jpg | 100% 🌕
-pleine-lune/29 Septembre 2023.jpg | 100% 🌕
-pleine-lune/30 Juin 2026.jpg | 100% 🌕
+# ---------- lune/0-25 ----------
+0-25/12 Juillet 2026.jpg | Lune à 6% 🌙
+0-25/01 Août 2024.jpg | Lune à 9% 🌙
+0-25/06 Octobre 2026.jpg | Lune à 19% 🌙
 
-# ---------- lune/autre-phase ----------
-autre-phase/12 Juillet 2026.jpg | Lune à 6% 🌙
-autre-phase/01 Août 2024.jpg | Lune à 92% 🌙
-autre-phase/01 Juin 2026.jpg | Lune à 98% 🌙
-autre-phase/01 Septembre 2023.jpg | Lune à 97% 🌙
-autre-phase/01 Septembre 2026.jpg | Lune à 81% 🌙
-autre-phase/02 Août 2026.jpg | Lune à 85% 🌙
-autre-phase/02 Mars 2026.jpg | Lune à 98% 🌙
-autre-phase/02 Septembre 2026.jpg | Lune à 71% 🌙
-autre-phase/2 Septembre 2023.jpg | Lune à 92% 🌙
-autre-phase/03 Février 2026.jpg | Lune à 97% 🌙
-autre-phase/03 Juin 2023.jpg | Lune à 99% 🌙
-autre-phase/03 Octobre 2026.jpg | Lune à 51% 🌙
-autre-phase/03 Septembre 2026.jpg | Lune à 60% 🌙
-autre-phase/04 Novembre 2025.jpg | Lune à 98% 🌙
-autre-phase/04 Octobre 2026.jpg | Lune à 40% 🌙
-autre-phase/05 Juin 2023.jpg | Lune à 97% 🌙
-autre-phase/05 Octobre 2026.jpg | Lune à 29% 🌙
-autre-phase/06 Octobre 2026.jpg | Lune à 19% 🌙
-autre-phase/12 Juillet 2026.jpg | Lune à 6% 🌙
-autre-phase/18 Octobre 2026.jpg | Lune à 47% 🌙
+# ---------- lune/26-50 ----------
+26-50/04 Octobre 2026.jpg | Lune à 40% 🌙
+26-50/05 Octobre 2026.jpg | Lune à 29% 🌙
+26-50/18 Octobre 2026.jpg | Lune à 47% 🌙
 
-# ---------- lune/étoiles ----------
+# ---------- lune/51-75 ----------
+51-75/02 Septembre 2026.jpg | Lune à 71% 🌙
+51-75/03 Octobre 2026.jpg | Lune à 51% 🌙
+51-75/03 Septembre 2026.jpg | Lune à 60% 🌙
+
+# ---------- lune/76-100 ----------
+76-100/04 Juin 2023.jpg | 100% 🌕
+76-100/07 Mars 2023.jpg | 100% 🌕
+76-100/05 Février 2023.jpg | 100% 🌕
+76-100/03 Mars 2026.jpg | 100% 🌕
+76-100/07 Septembre 2025.jpg | 100% 🌕
+76-100/08 Décembre 2022.jpg | 100% 🌕
+76-100/10 Juillet 2025.jpg | 100% 🌕
+76-100/11 Juin 2025.jpg | 100% 🌕
+76-100/12 Août 2022.jpg | 100% 🌕
+76-100/12 Mai 2025.jpg | 100% 🌕
+76-100/13 Avril 2025.jpg | 100% 🌕
+76-100/13 Janvier 2025.jpg | 100% 🌕
+76-100/15 Novembre 2024.jpg | 100% 🌕
+76-100/18 Septembre 2024.jpg | 100% 🌕
+76-100/19 Août 2024.jpg | 100% 🌕
+76-100/19 Août 2024(1).jpg | 100% 🌕
+76-100/19 Novembre 2021.jpg | 100% 🌕
+76-100/23 Mai 2024.jpg | 100% 🌕
+76-100/29 Juillet 2026.jpg | 100% 🌕
+76-100/29 Septembre 2023.jpg | 100% 🌕
+76-100/30 Juin 2026.jpg | 100% 🌕
+76-100/01 Juin 2026.jpg | Lune à 98% 🌙
+76-100/01 Septembre 2023.jpg | Lune à 97% 🌙
+76-100/01 Septembre 2026.jpg | Lune à 81% 🌙
+76-100/02 Août 2026.jpg | Lune à 85% 🌙
+76-100/02 Mars 2026.jpg | Lune à 98% 🌙
+76-100/2 Septembre 2023.jpg | Lune à 92% 🌙
+76-100/03 Février 2026.jpg | Lune à 97% 🌙
+76-100/03 Juin 2023.jpg | Lune à 99% 🌙
+76-100/04 Novembre 2025.jpg | Lune à 98% 🌙
+76-100/05 Juin 2023.jpg | Lune à 97% 🌙
+
+# ---------- lune/etoiles ----------
 etoiles/08 Juillet 2026.png | La Voie lactée ⭐
+

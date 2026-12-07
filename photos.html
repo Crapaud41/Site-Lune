@@ -273,7 +273,7 @@
 <script src="jeu-crapaud/photo-trigger.js?v=20261106b"></script>
 <script>
 const ALBUMS = {
-  lune: { emoji:'🌙', photos:['photos/lune/pleine-lune/04 Juin 2023.jpg','photos/lune/autre-phase/12 Juillet 2026.jpg','photos/lune/etoiles/08 Juillet 2026.png'] },
+  lune: { emoji:'🌙', photos:['photos/lune/76-100/04 Juin 2023.jpg','photos/lune/0-25/12 Juillet 2026.jpg','photos/lune/etoiles/08 Juillet 2026.png'] },
   nature: { emoji:'🍃', photos:['photos/nature/soleil/25 Juillet 2026.jpg','photos/nature/fleurs/02 Juin 2024.jpg','photos/nature/animaux/01 Janvier 2024.jpg'] }
 };
 const STACK_TRANSFORM = i => 'translate('+i*3+'px, '+i*3+'px) rotate('+(i-1.5)*4+'deg)';
@@ -309,10 +309,10 @@ const GALLERY_TITLES = { lune: 'La Lune', nature: 'La Nature' };
 
 const CATEGORY_META = {
   lune: {
-    subLabels: ['Pleine lune', 'Autre phase', 'Étoiles'],
-    tabEmojis: ['🌕', '🌗', '⭐'],
-    folderSlugs: ['pleine-lune', 'autre-phase', 'etoiles'],
-    defaultFilter: 1, // Autre phase
+    subLabels: ['0 % à 25 %', '26 % à 50 %', '51 % à 75 %', '76 % à 100 %', 'Étoiles'],
+    tabEmojis: ['🌒', '🌓', '🌔', '🌕', '⭐'],
+    folderSlugs: ['0-25', '26-50', '51-75', '76-100', 'etoiles'],
+    defaultFilter: 0, // 0 % à 25 %
     showDate: true
   },
   nature: {
@@ -377,10 +377,10 @@ async function fetchCategoryPhotos(category){
   if (galleryCache[category]) return galleryCache[category];
   const meta = CATEGORY_META[category];
   const results = await Promise.all(meta.folderSlugs.map((slug, i) => fetchFolder(category, i, slug)));
-  // Les deux albums lunaires suivent les prises de vue, des plus anciennes aux plus récentes.
+  // Les quatre albums lunaires suivent les prises de vue, des plus anciennes aux plus récentes.
   results.forEach((photos, subIndex) => {
     const chronological = category === 'lune' &&
-      ['pleine-lune', 'autre-phase'].includes(meta.folderSlugs[subIndex]);
+      meta.folderSlugs[subIndex] !== 'etoiles';
     photos.sort((a, b) => {
       if (a.date && b.date) return chronological ? a.date - b.date : b.date - a.date;
       if (a.date) return -1;
