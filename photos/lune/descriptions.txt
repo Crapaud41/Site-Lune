@@ -30,6 +30,8 @@ pleine-lune/30 Juin 2026.jpg | 100% 🌕
 
 # ---------- lune/autre-phase ----------
 autre-phase/12 Juillet 2026.jpg | Lune à 6% 🌙
+autre-phase/01 Août 2026.jpg | Lune à 92% 🌙
+autre-phase/01 Juin 2026.jpg | Lune à 98% 🌙
 
 # ---------- lune/étoiles ----------
 etoiles/08 Juillet 2026.png | La Voie lactée ⭐
