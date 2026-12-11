@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b17">
+<title>Explorer le système solaire — Lune</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="explorer.css">
+</head>
+<body>
+<nav class="site-nav"><a class="brand" href="index.html">Lune</a><div class="links"><a href="index.html">Accueil</a><a href="photos.html">Photos</a><a href="materiel.html">Matériel</a><a href="widget.html">Widget</a><a class="active" href="explorer.html">Explorer</a></div></nav>
+<main>
+  <header class="intro"><p class="eyebrow">Au-delà de nos nuits</p><h1>Explore le <em>système solaire.</em></h1><p>Clique sur une planète pour t’en approcher. Fais glisser pour déplacer la vue, puis utilise la molette pour zoomer.</p></header>
+  <section class="universe" aria-label="Système solaire interactif">
+    <canvas id="space" aria-label="Vue animée du système solaire. Sélectionne le Soleil, une planète ou la Lune dans la scène ou la barre du bas."></canvas>
+    <div class="hud"><span class="live-dot"></span><span id="viewLabel">VUE DU SYSTÈME</span><button id="resetView" type="button">Vue d’ensemble</button></div>
+    <div class="zoom-controls"><button id="zoomOut" aria-label="Dézoomer">−</button><button id="zoomIn" aria-label="Zoomer">+</button></div>
+    <aside class="planet-card" id="planetCard" aria-live="polite"><span class="card-kicker">DESTINATION</span><button class="card-close" id="closeCard" aria-label="Fermer">×</button><h2 id="planetName">La Terre</h2><p id="planetInfo">Notre maison bleue, seule planète connue à abriter la vie.</p><div class="card-facts"><div><small>POSITION</small><span id="planetOrder">3e planète du Soleil</span></div><div><small>TYPE</small><span id="planetKind">Planète tellurique</span></div><div><small>DIAMÈTRE ÉQUATORIAL</small><span id="planetDiameter">12 756 km</span></div><div><small>RÉVOLUTION</small><span id="planetPeriod">365,25 jours</span></div></div></aside>
+    <div class="hint" id="hint">Choisis un monde pour commencer le voyage</div>
+    <div class="planet-picker" id="planetPicker" aria-label="Choisir une destination"></div>
+  </section>
+  <p class="credit">Une interprétation visuelle personnelle : tailles et distances sont stylisées pour rendre le voyage lisible.</p>
+</main>
+<script src="explorer.js" defer></script>
+</body>
+</html>
+
