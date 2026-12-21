@@ -1,31 +1,211 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070b17">
-<title>Explorer le système solaire — Lune</title>
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="explorer.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Système solaire — explorateur 3D</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪐%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#04050a;color:#e6e9f4;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+canvas{display:block;position:fixed;inset:0;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.g{position:fixed;z-index:5;background:rgba(12,15,26,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.09);border-radius:14px}
+button{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:10px;padding:7px 12px;cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap}
+button:hover{background:rgba(255,255,255,.08)}
+button:focus-visible,input:focus-visible{outline:2px solid #ffb347;outline-offset:2px}
+button.on{background:rgba(255,179,71,.16);border-color:rgba(255,179,71,.55)}
+#ttl{top:16px;left:16px;padding:12px 18px}
+#ttl b{display:block;font:400 22px Palatino,"Palatino Linotype","Iowan Old Style",Georgia,serif;letter-spacing:.02em}
+#ttl span{font-size:12px;color:#8b92a8}
+#tm{top:92px;left:16px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+#tm .r{display:flex;gap:2px;flex-wrap:wrap}
+#tm button{padding:5px 10px;font-size:13px}
+#dt{font:400 16px Palatino,Georgia,serif;padding:0 4px}
+#tm label{font-size:12px;color:#aab0c4;display:flex;gap:6px;align-items:center;margin-right:10px;cursor:pointer}
+#info{top:16px;right:16px;width:320px;padding:20px;display:none;max-height:calc(100% - 100px);overflow:auto}
+#info h2{font:400 34px Palatino,"Palatino Linotype","Iowan Old Style",Georgia,serif}
+#info small{color:#ffb347;font-size:13px}
+#info dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:16px 0;font-size:13px}
+#info dt{color:#8b92a8}#info dd{text-align:right}
+#info p{color:#c9cee0;font-size:13.5px;border-top:1px solid rgba(255,255,255,.09);padding-top:12px}
+#x{position:absolute;right:10px;top:10px;padding:2px 9px;font-size:20px}
+#nav{bottom:16px;left:16px;right:16px;display:flex;justify-content:safe center;gap:4px;padding:7px;overflow-x:auto;scrollbar-width:none}
+#nav i{width:10px;height:10px;border-radius:50%;flex:none}
+.lb{position:fixed;left:0;top:0;z-index:1;font-size:12.5px;color:#e3e7f6;text-shadow:0 1px 5px #000;cursor:pointer;padding:2px 6px;white-space:nowrap;will-change:transform}
+.lb:hover{color:#ffb347}
+#ld{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#04050a;font:400 20px Palatino,Georgia,serif;color:#8b92a8;transition:opacity .8s}
+@media(max-width:700px){
+#ttl{top:8px;left:8px;padding:8px 12px}#ttl b{font-size:18px}#ttl span{display:none}
+#tm{top:56px;left:8px}
+#info{top:auto;bottom:76px;left:8px;right:8px;width:auto;max-height:38vh;padding:14px}
+#info h2{font-size:26px}
+#nav{left:8px;right:8px;bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){#ld{transition:none}}
+</style>
 </head>
 <body>
-<nav class="site-nav"><a class="brand" href="index.html">Lune</a><div class="links"><a href="index.html">Accueil</a><a href="photos.html">Photos</a><a href="materiel.html">Matériel</a><a href="widget.html">Widget</a><a class="active" href="explorer.html">Explorer</a></div></nav>
-<main>
-  <header class="intro"><p class="eyebrow">Au-delà de nos nuits</p><h1>Explore le <em>système solaire.</em></h1><p>Clique sur une planète pour t’en approcher. Fais glisser pour déplacer la vue, puis utilise la molette pour zoomer.</p></header>
-  <section class="universe" aria-label="Système solaire interactif">
-    <canvas id="space" aria-label="Vue animée du système solaire. Sélectionne le Soleil, une planète ou la Lune dans la scène ou la barre du bas."></canvas>
-    <div class="hud"><span class="live-dot"></span><span id="viewLabel">VUE DU SYSTÈME</span><button id="resetView" type="button">Vue d’ensemble</button></div>
-    <div class="zoom-controls"><button id="zoomOut" aria-label="Dézoomer">−</button><button id="zoomIn" aria-label="Zoomer">+</button></div>
-    <aside class="planet-card" id="planetCard" aria-live="polite"><span class="card-kicker">DESTINATION</span><button class="card-close" id="closeCard" aria-label="Fermer">×</button><h2 id="planetName">La Terre</h2><p id="planetInfo">Notre maison bleue, seule planète connue à abriter la vie.</p><div class="card-facts"><div><small>POSITION</small><span id="planetOrder">3e planète du Soleil</span></div><div><small>TYPE</small><span id="planetKind">Planète tellurique</span></div><div><small>DIAMÈTRE ÉQUATORIAL</small><span id="planetDiameter">12 756 km</span></div><div><small>RÉVOLUTION</small><span id="planetPeriod">365,25 jours</span></div></div></aside>
-    <div class="hint" id="hint">Choisis un monde pour commencer le voyage</div>
-    <div class="planet-picker" id="planetPicker" aria-label="Choisir une destination"></div>
-  </section>
-  <p class="credit">Une interprétation visuelle personnelle : tailles et distances sont stylisées pour rendre le voyage lisible.</p>
-</main>
-<script src="explorer.js" defer></script>
+<div id="ld">Préparation des planètes…</div>
+<div id="ttl" class="g"><b>Système solaire</b><span>Glisser pour tourner · molette pour zoomer · clic pour explorer</span></div>
+<div id="tm" class="g">
+ <div id="dt"></div>
+ <div class="r" id="sp"><button data-s="0" aria-label="Pause">⏸</button><button data-s="1">1 jour/s</button><button data-s="7" class="on">1 sem/s</button><button data-s="30">1 mois/s</button><button data-s="365">1 an/s</button></div>
+ <div class="r"><label><input type="checkbox" id="to" checked>Orbites</label><label><input type="checkbox" id="tl" checked>Noms</label><button id="now">Aujourd’hui</button></div>
+</div>
+<aside id="info" class="g"></aside>
+<nav id="nav" class="g" aria-label="Astres"></nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const T=THREE,R=Math.PI/180,$=s=>document.querySelector(s),J2=Date.UTC(2000,0,1,12);
+let t=(Date.now()-J2)/864e5,speed=7;
+
+/* ---------- textures procédurales ---------- */
+const hs=(x,y)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)};
+function vn(x,y,p){const ix=Math.floor(x),iy=Math.floor(y);let fx=x-ix,fy=y-iy;fx*=fx*(3-2*fx);fy*=fy*(3-2*fy);
+ const a=ix%p,b=(ix+1)%p,l=(m,n,k)=>m+(n-m)*k;
+ return l(l(hs(a,iy),hs(b,iy),fx),l(hs(a,iy+1),hs(b,iy+1),fx),fy)}
+function fb(u,v,p,o=4){let s=0,a=.5,q=p;for(let i=0;i<o;i++){s+=a*vn(u*q,v*q/2,q);a/=2;q*=2}return s}
+const mx=(a,b,k)=>{k=Math.min(1,Math.max(0,k));return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]};
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+function tex(fn,post,w=512,h=256){const c=document.createElement('canvas');c.width=w;c.height=h;
+ const g=c.getContext('2d'),d=g.createImageData(w,h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const r=fn(x/w,y/h),i=(y*w+x)*4;d.data[i]=r[0];d.data[i+1]=r[1];d.data[i+2]=r[2];d.data[i+3]=r[3]==null?255:r[3]}
+ g.putImageData(d,0,0);post&&post(g,w,h);const k=new T.CanvasTexture(c);k.encoding=T.sRGBEncoding;k.anisotropy=4;return k}
+const crat=n=>(g,w,h)=>{for(let i=0;i<n;i++){const x=Math.random()*w,y=Math.random()*h,r=2+Math.random()**2*14;
+ g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='rgba(0,0,0,.18)';g.fill();g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.13)';g.stroke()}};
+const gas=(c1,c2,K)=>(u,v)=>{const n=fb(u,v,6,3);return mx(c1,c2,.5+.5*Math.sin(v*Math.PI*K+n*4)*.85+(n-.47)*.4)};
+const ringTex=(c,A)=>tex(u=>{let s=Math.sin(u*90)*Math.sin(u*37+1)*.5+.5,a=(.3+.55*s+.25*hs(u*400,1))*A;
+ if(u>.6&&u<.66)a*=.1;a*=sm(0,.06,u)*sm(1,.94,u);return[c[0],c[1],c[2],a*255]},0,512,2);
+
+/* ---------- données ---------- */
+const B=[
+{id:'sun',n:'Soleil',c:'#ffb347',r:9,spin:25,tilt:7,tex:()=>tex((u,v)=>mx([255,130,25],[255,225,120],fb(u,v,8,4)*1.15)),
+ i:['Étoile naine jaune',[['Diamètre','1 391 400 km'],['Surface','≈ 5 500 °C'],['Âge','4,6 milliards d’années'],['Rotation','≈ 25 jours']],'Il concentre 99,86 % de la masse du Système solaire.']},
+{id:'mercury',n:'Mercure',c:'#a8a29a',r:.9,a:17,P:87.97,L:252.25,spin:58.6,tex:()=>tex((u,v)=>mx([90,86,82],[165,157,148],fb(u,v,8,4)),crat(90)),
+ i:['Planète tellurique',[['Diamètre','4 879 km'],['Distance au Soleil','57,9 M km'],['Année','88 jours'],['Jour (rotation)','58,6 jours'],['Gravité','3,7 m/s²'],['Température','−180 à 430 °C'],['Lunes','0']],'La plus petite planète… et pourtant, un jour solaire y dure 176 jours terrestres.']},
+{id:'venus',n:'Vénus',c:'#e6c27a',r:1.8,a:25,P:224.7,L:181.98,spin:-243,tex:()=>tex((u,v)=>{const n=fb(u,v,4,4);return mx([205,165,95],[246,226,170],sm(.2,.7,n+.15*Math.sin(v*20+n*6)))}),atm:['#ffcf8a'],
+ i:['Planète tellurique',[['Diamètre','12 104 km'],['Distance au Soleil','108,2 M km'],['Année','224,7 jours'],['Jour (rotation)','243 jours, à l’envers'],['Gravité','8,9 m/s²'],['Température','465 °C'],['Lunes','0']],'Plus chaude que Mercure à cause de son effet de serre. Le Soleil s’y lève à l’ouest.']},
+{id:'earth',n:'Terre',c:'#4d9bff',r:2,a:34,P:365.25,L:100.46,spin:.997,tilt:23.4,clouds:1,atm:['#4aa3ff'],
+ tex:()=>tex((u,v)=>{const n=fb(u,v,5,5),lat=Math.abs(v-.5)*2;
+  if(lat>.9+(fb(u,v,12,2)-.4)*.2)return[240,246,250];
+  if(n>.54)return mx([48,112,55],[160,132,90],sm(.45,.75,n+lat*.35));
+  return mx([8,36,96],[28,90,158],sm(.2,.54,n))}),
+ i:['Planète tellurique',[['Diamètre','12 742 km'],['Distance au Soleil','149,6 M km'],['Année','365,25 jours'],['Jour (rotation)','23 h 56'],['Gravité','9,8 m/s²'],['Température moyenne','15 °C'],['Lunes','1']],'La seule planète connue qui abrite la vie. Les océans couvrent 71 % de sa surface.']},
+{id:'moon',n:'Lune',c:'#c9c9cf',r:.55,p:'earth',a:4.5,P:27.32,L:218.3,tex:()=>tex((u,v)=>mx(mx([95,95,98],[178,178,182],fb(u,v,8,5)),[58,58,64],sm(.52,.58,fb(u,v,2,3))*.7),crat(140)),
+ i:['Satellite naturel de la Terre',[['Diamètre','3 474 km'],['Distance à la Terre','384 400 km'],['Révolution','27,3 jours'],['Rotation','synchrone'],['Gravité','1,62 m/s²'],['Température','−170 à 120 °C']],'Elle s’éloigne de la Terre d’environ 3,8 cm par an. Ici, sa distance est volontairement réduite.']},
+{id:'mars',n:'Mars',c:'#d9693f',r:1.2,a:44,P:686.98,L:355.45,spin:1.026,tilt:25.2,atm:['#ff9a70'],
+ tex:()=>tex((u,v)=>{const lat=Math.abs(v-.5)*2;if(lat>.94)return[240,240,245];return mx(mx([150,70,40],[208,122,72],sm(.3,.7,fb(u,v,6,5))),[88,44,36],sm(.55,.72,fb(u+.5,v,3,3))*.75)}),
+ i:['Planète tellurique',[['Diamètre','6 779 km'],['Distance au Soleil','227,9 M km'],['Année','687 jours'],['Jour (rotation)','24 h 37'],['Gravité','3,7 m/s²'],['Température moyenne','−63 °C'],['Lunes','2 (Phobos, Déimos)']],'Olympus Mons, son volcan, culmine à environ 22 km : le plus haut connu du Système solaire.']},
+{id:'jupiter',n:'Jupiter',c:'#d8b07c',r:6,a:68,P:4332.6,L:34.4,spin:.414,tilt:3.1,tex:()=>tex(gas([205,165,125],[135,95,68],14),(g,w,h)=>{g.fillStyle='rgba(190,80,50,.78)';g.beginPath();g.ellipse(w*.3,h*.63,w*.04,h*.035,0,0,7);g.fill()}),
+ i:['Géante gazeuse',[['Diamètre','139 820 km'],['Distance au Soleil','778,5 M km'],['Année','11,9 ans'],['Jour (rotation)','9 h 56'],['Gravité','24,8 m/s²'],['Température','−110 °C (nuages)'],['Lunes','plus de 90']],'Sa Grande Tache rouge est un anticyclone géant observé depuis plus de 150 ans.']},
+{id:'saturn',n:'Saturne',c:'#e3cf9c',r:5,a:96,P:10759,L:49.94,spin:.444,tilt:26.7,ring:[1.25,2.35,[205,185,145],1],tex:()=>tex(gas([232,212,162],[188,164,114],10)),
+ i:['Géante gazeuse',[['Diamètre','116 460 km'],['Distance au Soleil','1,43 Md km'],['Année','29,4 ans'],['Jour (rotation)','10 h 33'],['Gravité','10,4 m/s²'],['Température','−140 °C'],['Lunes','plus de 200']],'Sa densité moyenne est plus faible que celle de l’eau : elle flotterait dans un océan assez grand.']},
+{id:'uranus',n:'Uranus',c:'#9fe0e6',r:3.2,a:120,P:30688,L:313.23,spin:.718,tilt:98,ring:[1.6,2,[150,165,175],.3],tex:()=>tex(gas([165,228,232],[140,208,218],4)),
+ i:['Géante de glaces',[['Diamètre','50 724 km'],['Distance au Soleil','2,87 Md km'],['Année','84 ans'],['Jour (rotation)','17 h 14'],['Gravité','8,9 m/s²'],['Température','−195 °C'],['Lunes','28']],'Son axe est incliné à 98° : elle roule sur son orbite, un pôle tourné vers le Soleil.']},
+{id:'neptune',n:'Neptune',c:'#4f78e0',r:3.1,a:142,P:60182,L:304.88,spin:.671,tilt:28.3,atm:['#4a70ff'],tex:()=>tex(gas([62,102,222],[40,72,178],6)),
+ i:['Géante de glaces',[['Diamètre','49 244 km'],['Distance au Soleil','4,5 Md km'],['Année','164,8 ans'],['Jour (rotation)','16 h 6'],['Gravité','11,2 m/s²'],['Température','−200 °C'],['Lunes','16']],'Ses vents atteignent environ 2 000 km/h, les plus rapides du Système solaire.']}
+];
+const by={};B.forEach(b=>by[b.id]=b);
+
+function main(){
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.1,5000),ren=new T.WebGLRenderer({antialias:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=T.sRGBEncoding;document.body.prepend(ren.domElement);
+scene.add(new T.AmbientLight(0x2a3050,.4));scene.add(new T.PointLight(0xffffff,1.7,0,0));
+
+/* étoiles */
+{const p=[],c=[];for(let i=0;i<3500;i++){const u=Math.random()*2-1,a=Math.random()*6.283,s=Math.sqrt(1-u*u),D=2500,k=.45+Math.random()*.55;
+ p.push(D*s*Math.cos(a),D*u,D*s*Math.sin(a));c.push(k,k,k*(.85+Math.random()*.3))}
+ const gm=new T.BufferGeometry();gm.setAttribute('position',new T.Float32BufferAttribute(p,3));gm.setAttribute('color',new T.Float32BufferAttribute(c,3));
+ scene.add(new T.Points(gm,new T.PointsMaterial({size:1.6,sizeAttenuation:false,vertexColors:true,depthWrite:false})))}
+
+/* corps */
+const VS='varying vec3 n,v;void main(){n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}';
+const FS='uniform vec3 c;varying vec3 n,v;void main(){float i=pow(clamp(-dot(n,v)*2.,0.,1.),2.);gl_FragColor=vec4(c*i*1.1,i);}';
+const orbs=[];
+B.forEach(b=>{
+ const g=new T.Group(),tg=new T.Group(),host=b.p?by[b.p].g:scene;b.g=g;tg.rotation.z=(b.tilt||0)*R;g.add(tg);
+ const m=new T.Mesh(new T.SphereGeometry(b.r,64,48),b.id=='sun'?new T.MeshBasicMaterial({map:b.tex()}):new T.MeshStandardMaterial({map:b.tex(),roughness:1}));
+ m.userData.id=b.id;b.m=m;tg.add(m);
+ if(b.clouds){b.cl=new T.Mesh(new T.SphereGeometry(b.r*1.012,64,48),new T.MeshStandardMaterial({map:tex((u,v)=>[255,255,255,sm(.48,.7,fb(u,v,7,5))*190]),transparent:true,depthWrite:false,roughness:1}));tg.add(b.cl)}
+ if(b.atm)g.add(new T.Mesh(new T.SphereGeometry(b.r*1.15,48,32),new T.ShaderMaterial({uniforms:{c:{value:new T.Color(b.atm[0])}},vertexShader:VS,fragmentShader:FS,side:T.BackSide,transparent:true,blending:T.AdditiveBlending,depthWrite:false})));
+ if(b.ring){const[a,o,col,A]=b.ring,rg=new T.RingGeometry(b.r*a,b.r*o,128),pa=rg.attributes.position,uv=rg.attributes.uv,v=new T.Vector3();
+  for(let k=0;k<pa.count;k++){v.fromBufferAttribute(pa,k);uv.setXY(k,(v.length()-b.r*a)/(b.r*(o-a)),.5)}
+  const rm=new T.Mesh(rg,new T.MeshBasicMaterial({map:ringTex(col,A),side:T.DoubleSide,transparent:true,depthWrite:false}));rm.rotation.x=-Math.PI/2;tg.add(rm)}
+ if(b.a){const pts=[];for(let k=0;k<180;k++){const q=k/180*6.2832;pts.push(new T.Vector3(b.a*Math.cos(q),0,-b.a*Math.sin(q)))}
+  const ln=new T.LineLoop(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x8aa8ff,transparent:true,opacity:.2}));host.add(ln);orbs.push(ln)}
+ host.add(g)});
+{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),gr=x.createRadialGradient(64,64,0,64,64,64);
+ gr.addColorStop(0,'rgba(255,225,160,1)');gr.addColorStop(.25,'rgba(255,170,70,.55)');gr.addColorStop(1,'rgba(255,120,30,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);
+ const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),blending:T.AdditiveBlending,depthWrite:false,transparent:true}));sp.scale.set(55,55,1);by.sun.g.add(sp)}
+
+/* interface */
+const nav=$('#nav'),info=$('#info');
+const home=document.createElement('button');home.textContent='Vue d’ensemble';home.onclick=()=>go(null);nav.append(home);
+B.forEach(b=>{const e=document.createElement('button');e.innerHTML=`<i style="background:${b.c}"></i>${b.n}`;e.onclick=()=>go(b.id);b.btn=e;nav.append(e);
+ const l=document.createElement('div');l.className='lb';l.textContent=b.n;l.onclick=()=>go(b.id);document.body.append(l);b.lb=l});
+
+let sel=null,gd=300,dist=300,yaw=.6,gy=.6,pit=.3,fresh=true;
+const tgt=new T.Vector3(),gt=new T.Vector3(),pp=new T.Vector3(),v1=new T.Vector3(),v2=new T.Vector3(),v3=new T.Vector3();
+function place(){B.forEach(b=>{if(b.a){const th=(b.L+360*t/b.P)*R;b.g.position.set(b.a*Math.cos(th),0,-b.a*Math.sin(th));if(b.id=='moon')b.m.rotation.y=th+Math.PI}});scene.updateMatrixWorld()}
+function go(id){
+ sel=id?by[id]:null;gd=sel?sel.r*(id=='sun'?2.8:4.4):300;fresh=true;
+ if(sel&&id!='sun'){place();(by[sel.p||sel.id].g).getWorldPosition(v1);gy=Math.atan2(-v1.x,-v1.z)+.6}
+ B.forEach(b=>b.btn.classList.toggle('on',b==sel));home.classList.toggle('on',!sel);
+ try{history.replaceState(null,'','#'+(id||''))}catch(e){}
+ if(!sel){info.style.display='none';return}
+ info.style.display='block';
+ info.innerHTML=`<button id="x" aria-label="Fermer">×</button><h2>${sel.n}</h2><small>${sel.i[0]}</small><dl>${sel.i[1].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><p>${sel.i[2]}</p>`;
+ $('#x').onclick=()=>go(null)}
+
+/* contrôles */
+const cv=ren.domElement,pt=new Map(),rc=new T.Raycaster(),m2=new T.Vector2();let moved=0,pd=0;
+const pinch=()=>{const a=[...pt.values()];return a.length==2?Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]):0};
+const zoom=f=>{gd=Math.min(700,Math.max(sel?sel.r*1.7:25,gd*f))};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);moved=0;pd=pinch()});
+cv.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];pt.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pt.size==1){yaw-=dx*.005;gy=yaw;pit=Math.max(-1.4,Math.min(1.4,pit+dy*.005));moved+=Math.abs(dx)+Math.abs(dy)}
+ else if(pt.size==2){const d=pinch();if(pd&&d)zoom(pd/d);pd=d;moved+=9}});
+cv.addEventListener('pointerup',e=>{if(pt.size==1&&moved<6){m2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);rc.setFromCamera(m2,cam);
+ const h=rc.intersectObjects(B.map(b=>b.m))[0];if(h)go(h.object.userData.id)}pt.delete(e.pointerId)});
+cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0012))},{passive:false});
+const sps=[...document.querySelectorAll('[data-s]')];
+const setSp=s=>{speed=s;sps.forEach(b=>b.classList.toggle('on',+b.dataset.s==s))};
+sps.forEach(b=>b.onclick=()=>setSp(+b.dataset.s));
+$('#now').onclick=()=>{t=(Date.now()-J2)/864e5};
+let prev=7;addEventListener('keydown',e=>{if(e.code=='Space'&&e.target.tagName!='BUTTON'){e.preventDefault();if(speed){prev=speed;setSp(0)}else setSp(prev)}if(e.key=='Escape')go(null)});
+$('#to').onchange=e=>orbs.forEach(o=>o.visible=e.target.checked);
+function rs(){ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',rs);rs();
+
+/* boucle */
+let last=performance.now();
+function loop(now){requestAnimationFrame(loop);
+ const dt=Math.min((now-last)/1000,.1);last=now;t+=dt*speed;
+ B.forEach(b=>{if(b.spin&&speed)b.m.rotation.y+=dt*.45*Math.sign(b.spin)/Math.sqrt(Math.abs(b.spin)+.3);if(b.cl&&speed)b.cl.rotation.y+=dt*.02});
+ place();
+ if(sel)sel.g.getWorldPosition(gt);else gt.set(0,0,0);
+ if(sel&&!fresh)tgt.add(v1.copy(gt).sub(pp));fresh=false;pp.copy(gt);
+ const k=1-Math.exp(-dt*5),da=((gy-yaw+Math.PI)%6.2832+6.2832)%6.2832-Math.PI;
+ tgt.lerp(gt,k);dist+=(gd-dist)*k;yaw+=da*k;
+ cam.position.set(tgt.x+dist*Math.cos(pit)*Math.sin(yaw),tgt.y+dist*Math.sin(pit),tgt.z+dist*Math.cos(pit)*Math.cos(yaw));cam.lookAt(tgt);
+ const W=innerWidth,H=innerHeight,show=$('#tl').checked;by.earth.g.getWorldPosition(v3);
+ B.forEach(b=>{b.g.getWorldPosition(v1);v2.copy(v1).project(cam);const dd=cam.position.distanceTo(v1),pr=b.r*(H/2)/Math.tan(25*R)/dd;
+  let vis=show&&b!=sel&&v2.z<1;if(b.id=='moon'&&sel!=b&&cam.position.distanceTo(v3)>60)vis=false;
+  b.lb.style.visibility=vis?'visible':'hidden';
+  b.lb.style.transform=`translate(${(v2.x*.5+.5)*W}px,${(-v2.y*.5+.5)*H}px) translate(-50%,calc(-100% - ${pr+6}px))`});
+ $('#dt').textContent=new Date(J2+t*864e5).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+ ren.render(scene,cam)}
+
+place();
+const h0=location.hash.slice(1);go(by[h0]?h0:'earth');
+requestAnimationFrame(loop);
+setTimeout(()=>{const l=$('#ld');l.style.opacity=0;setTimeout(()=>l.remove(),900)},300);
+}
+setTimeout(main,60);
+</script>
 </body>
 </html>
 
