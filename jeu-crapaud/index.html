@@ -39,7 +39,7 @@
  window.fetch=async function(input,options){
    var raw=typeof input==='string'?input:input.url,url=new URL(raw,location.href);
    if(url.origin===location.origin&&url.pathname.endsWith('/index.wasm')){
-     var response=await nativeFetch('index.wasm.gz?v=fc74679e3b97',options);
+     var response=await nativeFetch('index.wasm.gz?v=20261224-clavier',options);
      if(!response.ok)return response;
      if(typeof DecompressionStream!=='function')throw Error('Navigateur non compatible');
      return new Response(response.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm','Content-Length':'__WASM_BYTES__'}});
