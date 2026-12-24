@@ -44,7 +44,7 @@
      if(typeof DecompressionStream!=='function')throw Error('Navigateur non compatible');
      return new Response(response.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm','Content-Length':'__WASM_BYTES__'}});
    }
-   if(url.origin===location.origin&&url.pathname.endsWith('/index.pck')){url.searchParams.set('v','a983ae32c304');return nativeFetch(url.href,options);}
+   if(url.origin===location.origin&&url.pathname.endsWith('/index.pck')){url.searchParams.set('v','20261224-clavier');return nativeFetch(url.href,options);}
    return nativeFetch(input,options);
  };
  var config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":52864,"index.wasm":39514754},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4};
