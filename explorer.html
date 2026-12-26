@@ -15,14 +15,15 @@ button{font:inherit;color:inherit;background:none;border:1px solid transparent;b
 button:hover{background:rgba(255,255,255,.08)}
 button:focus-visible,input:focus-visible{outline:2px solid #ffb347;outline-offset:2px}
 button.on{background:rgba(255,179,71,.16);border-color:rgba(255,179,71,.55)}
-#ttl{top:16px;left:16px;padding:12px 18px;display:flex;align-items:center;gap:22px}
+#ttl{top:16px;left:16px;width:min(430px,calc(100vw - 32px));padding:14px 18px;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+#ttl .ttl-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
 #ttl b{display:block;font:400 22px Palatino,"Palatino Linotype","Iowan Old Style",Georgia,serif;letter-spacing:.02em}
-#ttl span{font-size:12px;color:#8b92a8}
-#credit{font-size:11px;color:#c5b88f;white-space:nowrap;border-left:1px solid rgba(255,255,255,.16);padding-left:18px}
-#home{margin-left:auto;text-decoration:none;color:#e6e9f4;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:7px 11px;font-size:12px;white-space:nowrap}
+#ttl span{display:block;font-size:12px;color:#aab0c4}
+#credit{font-size:11px;color:#c5b88f;border-top:1px solid rgba(255,255,255,.12);padding-top:7px}
+#home{display:inline-flex;align-items:center;text-decoration:none;color:#e6e9f4;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:7px 11px;font-size:11px;font-weight:700;letter-spacing:.07em;white-space:nowrap}
 #home:hover{background:rgba(255,255,255,.08)}
 #home:focus-visible{outline:2px solid #ffb347;outline-offset:2px}
-#tm{top:92px;left:16px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+#tm{top:146px;left:16px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 #tm .r{display:flex;gap:2px;flex-wrap:wrap}
 #tm button{padding:5px 10px;font-size:13px}
 #dt{font:400 16px Palatino,Georgia,serif;padding:0 4px}
@@ -40,8 +41,8 @@ button.on{background:rgba(255,179,71,.16);border-color:rgba(255,179,71,.55)}
 .lb:hover{color:#ffb347}
 #ld{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#04050a;font:400 20px Palatino,Georgia,serif;color:#8b92a8;transition:opacity .8s}
 @media(max-width:700px){
-#ttl{top:8px;left:8px;max-width:calc(100vw - 16px);padding:8px 12px;gap:10px;flex-wrap:wrap}#ttl b{font-size:18px}#ttl span{display:none}#credit{font-size:9px;padding-left:10px}#home{padding:5px 8px;font-size:11px}
-#tm{top:56px;left:8px}
+#ttl{top:8px;left:8px;width:calc(100vw - 16px);padding:10px 12px;gap:6px}#ttl b{font-size:18px}#ttl span{font-size:10px;line-height:1.35}#credit{font-size:9px;padding-top:6px}#home{padding:5px 8px;font-size:10px}
+#tm{top:142px;left:8px}
 #info{top:auto;bottom:76px;left:8px;right:8px;width:auto;max-height:38vh;padding:14px}
 #info h2{font-size:26px}
 #nav{left:8px;right:8px;bottom:8px}
@@ -51,7 +52,7 @@ button.on{background:rgba(255,179,71,.16);border-color:rgba(255,179,71,.55)}
 </head>
 <body>
 <div id="ld">Préparation des planètes…</div>
-<div id="ttl" class="g"><b>Système solaire</b><span>Glisser pour tourner · molette pour zoomer · clic pour explorer</span><small id="credit">Textures : Solar System Scope · CC BY 4.0</small><a id="home" href="start.html" aria-label="Retour à l’accueil">⌂ Accueil</a></div>
+<div id="ttl" class="g"><div class="ttl-row"><b>Système solaire</b><a id="home" href="start.html" aria-label="Retour à l’accueil">⌂ ACCUEIL</a></div><span>Glisser pour tourner · molette pour zoomer · clic pour explorer</span><small id="credit">Textures : Solar System Scope · CC BY 4.0</small></div>
 <div id="tm" class="g">
  <div id="dt"></div>
  <div class="r" id="sp"><button data-s="0" aria-label="Pause">⏸</button><button data-s="1">1 jour/s</button><button data-s="7" class="on">1 sem/s</button><button data-s="30">1 mois/s</button><button data-s="365">1 an/s</button></div>
